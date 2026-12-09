@@ -27,21 +27,36 @@ public abstract class BaseCharacter implements Characters {
         this.poisonDamage = 0;
     }
 
+    /** คืนค่า name ของตัวละครนี้
+     *  @return ชื่อของตัวละคร
+     */
     @Override
     public String getName() {
         return name;
     }
 
+    /** คืนค่าชื่อ team ของตัวละครนี้
+     *  @return ชื่อทีมที่ตัวละครอยู่
+     */
     @Override
     public String getTeam() {
         return team;
     }
 
+    /** คืนค่า level ของตัวละครนี้ ณ ปัจจุบัน
+     *  @return level ของตัวละคร ณ ปัจจุบัน
+     */
     @Override
     public int getLevel() {
         return level;
     }
 
+    /** เลื่อน level ของตัวละครขึ้น 1 และฟื้นฟูเลือดเต็ม
+     *  requires: isAlive == true
+     *  effect: เพิ่มค่า level ขึ้น 1 , เพิ่มค่า maxHP +10 , attackPower +15 , defense +5
+     *          ฟื้นฟูค่า hp ให้เท่ากับ maxHP ใหม่ และแสดงข้อความผลทางหน้าจอ
+     *          หากตัวละครตายแล้ว จะไม่เปลี่ยนแปลงค่าใดๆ และแสดงข้อความแจ้งเตือน
+     */
     @Override
     public void levelUp() {
         if (!isAlive()) {
@@ -56,6 +71,13 @@ public abstract class BaseCharacter implements Characters {
         IO.println(name + " เลื่อนเป็น Lv." + this.level + " (HP : " + hp + ", ATK : " + attackPower + ", DEF : " + defense + ")");
     }
 
+    /** เลื่อน level ของตัวละครขึ้นตามจำนวนที่ต้องการ และฟื้นฟูเลือดเต็ม
+     *  requires: isAlive == true , level > 0
+     *  effect: เพิ่มค่า level ขึ้นตามจำนวน , เพิ่มค่า maxHP +10 * level , attackPower +15 * level , defense +5 * level
+     *          ฟื้นฟูค่า hp ให้เท่ากับ maxHP ใหม่ และแสดงข้อความผลทางหน้าจอ
+     *          หากตัวละครตายแล้วหรือใส่ level <= 0 จะไม่เปลี่ยนแปลงค่าใดๆ และแสดงข้อความแจ้งเตือน
+     *  @param _level ที่ต้องการเพิ่ม
+     */
     @Override
     public void levelUp(int _level) {
         if (!isAlive()) {
@@ -74,16 +96,30 @@ public abstract class BaseCharacter implements Characters {
         IO.println(name + " เลื่อนเป็น Lv." + this.level + " (HP : " + hp + ", ATK : " + attackPower + ", DEF : " + defense + ")");
     }
 
+    /** คืนค่า HP ของตัวละครนี้ ณ ปัจจุบัน
+     *  @return HP ของตัวละคร ณ ปัจจุบัน
+     */
     @Override
     public double getHP() {
         return hp;
     }
 
+    /** ตรวจสอบว่าตัวละครยังมีชีวิตอยู่มั้ย
+     *  @return true เมื่อ HP > 0 และ false เมื่อ HP = 0
+     */
     @Override
     public boolean isAlive() {
         return this.hp > 0;
     }
 
+    /**
+     * เพิ่มหรือลดค่าสถานะพื้นฐานของตัวละครตามค่าโบนัสที่ระบุ
+     * effects: เปลี่ยนค่า hp (ในช่วง [0, maxHP]) , attackPower , defense
+     *          ถ้า atkBonus != 0 หรือ defBonus != 0 จะเปลี่ยนค่า maxHP ตาม hpBonus ด้วย
+     * @param hpBonus  HP ที่ต้องการเพิ่มหรือลด
+     * @param atkBonus attack ที่ต้องการเพิ่มหรือลด
+     * @param defBonus defense ที่ต้องการเพิ่มหรือลด
+     */
     @Override
     public void addStats(double hpBonus, double atkBonus, double defBonus) {
         if (atkBonus != 0 || defBonus != 0) {
@@ -96,6 +132,15 @@ public abstract class BaseCharacter implements Characters {
         this.defense = Math.max(0, this.defense + defBonus);
     }
 
+    /**
+     * ใส่ Accessories ให้ตัวละครนี้
+     * requires: isAlive == true , item != null , item.canEquip(this) == true , item.isEquipped() == false
+     *           และช่องใส่ประเภทเดียวกับ item ของตัวละครต้องว่างอยู่
+     * effects: ติดตั้ง item ลงในช่องใส่ที่ตรงประเภท เพิ่มค่าสถานะโบนัสของ item ให้แก่ตัวละคร
+     *          กำหนดสถานะการสวมใส่ของ item เป็น true และแสดงข้อความผลทางหน้าจอ
+     *          ถ้าไม่ผ่านเงื่อนไข จะใส่ไม่ได้และแสดงข้อความบอก
+     * @param item ที่ต้องการใส่
+     */
     @Override
     public void equip(Accessories item) {
         if (!isAlive()) {
@@ -140,6 +185,13 @@ public abstract class BaseCharacter implements Characters {
         IO.println(name + " ใส่ " + item.getName() + " ระดับความหายาก : " + item.rarity() + " สำเร็จ");
     }
 
+    /**
+     * ถอด Accessories ที่ตัวละครนี้กำลังใส่อยู่ออก
+     * requires: isAlive == true , item != null , item ต้องเป็นอุปกรณ์ที่ตัวละครนี้กำลังสวมใส่อยู่
+     * effects: นำ item ออกจากช่องใส่ของตัวละคร ลดค่าสถานะโบนัสของ item ออกจากตัวละคร
+     *          กำหนดสถานะการใส่ของ item เป็น false และแสดงข้อความแจ้งผลทางหน้าจอ
+     * @param item อุปกรณ์ที่ต้องการถอด
+     */
     @Override
     public void unequip(Accessories item) {
         if (item == null) {
@@ -162,6 +214,7 @@ public abstract class BaseCharacter implements Characters {
         IO.println(name + " ถอด " + item.getName() + " ออกสำเร็จ");
     }
 
+
     protected boolean canAttack(Characters target) {
         if (!this.isAlive()) {
             IO.println(name + " ตายแล้วไม่สามารถกระทำใด ๆ ได้");
@@ -182,6 +235,7 @@ public abstract class BaseCharacter implements Characters {
         return true;
     }
 
+
     protected void takeDamage(double damage) {
         if (isBlocking) {
             isBlocking = false;
@@ -194,6 +248,7 @@ public abstract class BaseCharacter implements Characters {
         }
         applyDamage(damage);
     }
+
 
     protected void takeUnblockableDamage(double damage) {
         if (isBlocking) {
@@ -212,10 +267,12 @@ public abstract class BaseCharacter implements Characters {
         }
     }
 
+
     protected void applyPoison(double dmg) {
         this.poisonDamage = dmg;
         IO.println(name + " ติดสถานะพิษ (จะเสียเลือด " + dmg + " ในเทิร์นถัดไป)");
     }
+
 
     protected void nextTurn() {
         if (this.poisonDamage > 0 && this.isAlive()) {
@@ -229,6 +286,7 @@ public abstract class BaseCharacter implements Characters {
         }
     }
 
+
     protected void damageTo(Characters target, double damage, boolean unblockable) {
         if (target instanceof BaseCharacter) {
             BaseCharacter enemy = (BaseCharacter) target;
@@ -237,6 +295,10 @@ public abstract class BaseCharacter implements Characters {
         }
     }
 
+    /**
+     * แสดงข้อมูลสถานะปัจจุบันและอุปกรณ์ที่สวมใส่อยู่ของตัวละครออกทางหน้าจอ
+     * effects: พิมพ์ชื่อ ทีม เลเวล HP พลังโจมตี พลังป้องกัน และชื่ออุปกรณ์ในแต่ละช่องออกทางหน้าจอ
+     */
     @Override
     public void showStatus() {
         IO.println("Name : " + name + " | Team : " + team + " | Level : " + level);

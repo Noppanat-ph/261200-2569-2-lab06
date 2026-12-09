@@ -7,6 +7,13 @@ public class BaseMage extends BaseCharacter implements Mage {
         super(_name, _team, _level, baseHP, baseAtk, baseDef);
     }
 
+    /** โจมตีปกติใส่เป้าหมาย
+     *  requires: canAttack()
+     *  effect: ประมวลผลสถานะพิษของผู้โจมตีก่อน จากนั้นหากผู้โจมตียังมีชีวิตอยู่
+     *          จะสร้างความเสียหายเท่ากับ attackPower ให้แก่ target (สามารถถูก Block ได้)
+     *          และแสดงข้อความผลการต่อสู้ทางหน้าจอ
+     *  @param target ที่ต้องการโจมตี
+     */
     @Override
     public void attack(Characters target) {
         nextTurn();
