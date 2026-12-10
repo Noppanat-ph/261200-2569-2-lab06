@@ -62,7 +62,7 @@ public abstract class BaseCharacter implements Characters {
 
     /** เลื่อน level ของตัวละครขึ้น 1 และฟื้นฟูเลือดเต็ม
      *  requires: isAlive == true
-     *  effect: เพิ่มค่า level ขึ้น 1 , เพิ่มค่า maxHP +10 , attackPower +15 , defense +5
+     *  effects: เพิ่มค่า level ขึ้น 1 , เพิ่มค่า maxHP +10 , attackPower +15 , defense +5
      *          ฟื้นฟูค่า hp ให้เท่ากับ maxHP ใหม่ และแสดงข้อความผลทางหน้าจอ
      *          หากตัวละครตายแล้ว จะไม่เปลี่ยนแปลงค่าใดๆ และแสดงข้อความแจ้งเตือน
      */
@@ -82,7 +82,7 @@ public abstract class BaseCharacter implements Characters {
 
     /** เลื่อน level ของตัวละครขึ้นตามจำนวนที่ต้องการ และฟื้นฟูเลือดเต็ม
      *  requires: isAlive == true , level > 0
-     *  effect: เพิ่มค่า level ขึ้นตามจำนวน , เพิ่มค่า maxHP +10 * level , attackPower +15 * level , defense +5 * level
+     *  effects: เพิ่มค่า level ขึ้นตามจำนวน , เพิ่มค่า maxHP +10 * level , attackPower +15 * level , defense +5 * level
      *          ฟื้นฟูค่า hp ให้เท่ากับ maxHP ใหม่ และแสดงข้อความผลทางหน้าจอ
      *          หากตัวละครตายแล้วหรือใส่ level <= 0 จะไม่เปลี่ยนแปลงค่าใดๆ และแสดงข้อความแจ้งเตือน
      *  @param _level ที่ต้องการเพิ่ม
@@ -193,7 +193,7 @@ public abstract class BaseCharacter implements Characters {
     }
 
     /** ถอด Accessories ที่ตัวละครนี้กำลังใส่อยู่ออก
-     *  requires: isAlive == true , item != null , item ต้องเป็นอุปกรณ์ที่ตัวละครนี้กำลังสวมใส่อยู่
+     *  requires: item != null , item ต้องเป็นอุปกรณ์ที่ตัวละครนี้กำลังสวมใส่อยู่
      *  effects: นำ item ออกจากช่องใส่ของตัวละคร ลดค่าสถานะโบนัสของ item ออกจากตัวละคร
      *           กำหนดสถานะการใส่ของ item เป็น false และแสดงข้อความแจ้งผลทางหน้าจอ
      *  @param item อุปกรณ์ที่ต้องการถอด
@@ -222,7 +222,7 @@ public abstract class BaseCharacter implements Characters {
 
 
     /** ตรวจสอบว่าโจมตีได้มั้ย
-     *  effect: ถ้าไม่ผ่านเงื่อนไขใดจะแสดงข้อความแจ้งเตือน
+     *  effects: ถ้าไม่ผ่านเงื่อนไขใดจะแสดงข้อความแจ้งเตือน
      *  @param target เป้าหมายที่เลือกไว้
      *  @return true เมื่อ เป้าหมายและผู้โจมตียังมีชีวิตอยู่ , เป้าหมายไม่ใช่ผู้โจมตีเอง , และไม่อยู่ทีมเดียวกัน
      */
@@ -247,7 +247,7 @@ public abstract class BaseCharacter implements Characters {
     }
 
     /** ได้รับ damage จากการโจมตีปกติ
-     *  effect: ถ้าตัวละครกดป้องกันมาอยู่จะมีโอกาส 50% ที่จะลบความเสียหายทั้งหมดและยกเลิกการป้องกัน จากนั้นส่งไปยังใส่ความเสียหาย
+     *  effects: ถ้าตัวละครกดป้องกันมาอยู่จะมีโอกาส 50% ที่จะลบความเสียหายทั้งหมดและยกเลิกการป้องกัน จากนั้นส่งไปยังใส่ความเสียหาย
      *  @param damage ค่าความเสียหายตั้งต้น
      */
     protected void takeDamage(double damage) {
@@ -264,7 +264,7 @@ public abstract class BaseCharacter implements Characters {
     }
 
     /** ได้รับดาเมจจาการโจมตีหนัก
-     *  effect: ถ้าเป้าหมายป้องกันอยู่ จะยกเลิกการป้องกันและแสดงข้อความแจ้งเตือน แล้วส่งไปใส่ความเสียหาย
+     *  effects: ถ้าเป้าหมายป้องกันอยู่ จะยกเลิกการป้องกันและแสดงข้อความแจ้งเตือน แล้วส่งไปใส่ความเสียหาย
      *  @param damage ค่าความเสียหายตั้งต้น
      */
     protected void takeUnblockableDamage(double damage) {
@@ -276,7 +276,7 @@ public abstract class BaseCharacter implements Characters {
     }
 
     /** ใส่ค่าความเสียหาย
-     *  effect: หักลบความเสียหายกับค่า defense และลบเลือดลง แล้วแสดงข้อความแจ้งเตือน และหากลบกันแล้ว hp เหลือ 0 ก็ให้เป้าหมายตาย
+     *  effects: หักลบความเสียหายกับค่า defense และลบเลือดลง แล้วแสดงข้อความแจ้งเตือน และหากลบกันแล้ว hp เหลือ 0 ก็ให้เป้าหมายตาย
      *  @param damage ค่าความเสียหาย
      */
     private void applyDamage(double damage) {
@@ -290,7 +290,7 @@ public abstract class BaseCharacter implements Characters {
 
 
     /** ใส่สถานะติดพิษ
-     *  effect: ใส่ดาเมจพิษเข้าไปแล้วแสดงผลแจ้งเตือน
+     *  effects: ใส่ดาเมจพิษเข้าไปแล้วแสดงผลแจ้งเตือน
      *  @param dmg ดาเมจของพิษที่จะได้รับ
      */
     protected void applyPoison(double dmg) {
@@ -300,7 +300,7 @@ public abstract class BaseCharacter implements Characters {
 
 
     /** เทิร์นต่อไป
-     *  effect: ถ้าเป้าหมายติดสถานะพิษอยู่ให้ ลดเลือดจากดาเมจพิษลง แล้วล้างสถานะพิษออก และถ้าลดแล้ว hp เป็น 0 ก็ให้ตายเลย
+     *  effects: ถ้าเป้าหมายติดสถานะพิษอยู่ให้ ลดเลือดจากดาเมจพิษลง แล้วล้างสถานะพิษออก และถ้าลดแล้ว hp เป็น 0 ก็ให้ตายเลย
      */
     protected void nextTurn() {
         if (this.poisonDamage > 0 && this.isAlive()) {
@@ -316,7 +316,7 @@ public abstract class BaseCharacter implements Characters {
 
     /** ส่งค่าความเสียหายไปในแต่ละประเภทการโจมตี
      *  requires: target ต้องไม่ใช่ null และเป็นตัวละครตามระบบ
-     *  effect: ทำให้ target ได้รับความเสียหายในแต่ละประเภท แล้วค่อยไปลด hp
+     *  effects: ทำให้ target ได้รับความเสียหายในแต่ละประเภท แล้วค่อยไปลด hp
      *  @param target เป้าหมายที่ต้องการ
      *  @param damage ค่าความเสียหาย
      *  @param unblockable เป็นการโจมตีแบบป้องกันไม่ได้ไหม

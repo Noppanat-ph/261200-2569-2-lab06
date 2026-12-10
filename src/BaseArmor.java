@@ -3,7 +3,7 @@ public class BaseArmor extends BaseAccessories implements Armor {
     private static final int baseHpBonus = 13;
 
     /** สร้างอุปกรณ์ ชุดเกราะ พร้อมกำหนดชื่อและความหายาก
-     *  effect: สร้างอุปกรณ์กำหนดชื่อ ความหายาก และโบนัสค่าพลังป้องกันและโบนัสเลือดตามความหายาก
+     *  effects: สร้างอุปกรณ์กำหนดชื่อ ความหายาก และโบนัสค่าพลังป้องกันและโบนัสเลือดตามความหายาก
      *  @param name ชื่อของอุปกรณ์
      *  @param rarity ความหายากของอุปกรณ์ ได้แก่ "Common" , "Rare" , "Legendary"
      */

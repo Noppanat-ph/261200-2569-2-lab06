@@ -4,7 +4,7 @@ public class BaseFighter extends BaseCharacter implements Fighter {
     private static final int baseDef = 20;
 
     /** สร้างตัวละครอาชีพ fighter
-     *  effect: สร้างตัวละครกำหนดชื่อ ทีม เลเวล และค่าพลังเริ่มต้นตามเลเวล
+     *  effects: สร้างตัวละครกำหนดชื่อ ทีม เลเวล และค่าพลังเริ่มต้นตามเลเวล
      *  @param _name ชื่อของตัวละคร
      *  @param _team ชื่อทีมที่ตัวละครอยู่
      *  @param _level เลเวลของตัวละคร
@@ -15,7 +15,7 @@ public class BaseFighter extends BaseCharacter implements Fighter {
 
     /** โจมตีปกติใส่เป้าหมาย
      *  requires: canAttack()
-     *  effect: ประมวลผลสถานะพิษของผู้โจมตีก่อน จากนั้นหากผู้โจมตียังมีชีวิตอยู่
+     *  effects: ประมวลผลสถานะพิษของผู้โจมตีก่อน จากนั้นหากผู้โจมตียังมีชีวิตอยู่
      *          จะสร้างความเสียหายเท่ากับ attackPower ให้แก่ target (สามารถถูก Block ได้)
      *          และแสดงข้อความผลการต่อสู้ทางหน้าจอ
      *  @param target ที่ต้องการโจมตี
@@ -30,7 +30,7 @@ public class BaseFighter extends BaseCharacter implements Fighter {
 
     /** โจมตีหนักสร้างความเสียหายรุนแรง และทะลุป้องกัน
      *  requires: ผู้โจมตีและเป้าหมายต้อง ผ่าน canAttack
-     *  effect: ดูสถานะพิษก่อนเริ่ม จากนั้นสร้างความเสียหาย 1.5 เท่าของโจมตีปกติ ให้เป้าหมาย และทะลุการป้องกัน แล้วแสดงข้อความแจ้งเตือน
+     *  effects: ดูสถานะพิษก่อนเริ่ม จากนั้นสร้างความเสียหาย 1.5 เท่าของโจมตีปกติ ให้เป้าหมาย และทะลุการป้องกัน แล้วแสดงข้อความแจ้งเตือน
      *  @param target เป้าหมายที่ต้องการ
      */
     @Override
@@ -43,7 +43,7 @@ public class BaseFighter extends BaseCharacter implements Fighter {
 
     /** ป้องกันการโจมตี
      *  requires: ผู้ใช้ต้องยังไม่ตาย
-     *  effect: ดูสถานะพืษ แล้วเปลี่ยนสถานะป้องกันเป็น true
+     *  effects: ดูสถานะพืษ แล้วเปลี่ยนสถานะป้องกันเป็น true
      */
     @Override
     public void block() {

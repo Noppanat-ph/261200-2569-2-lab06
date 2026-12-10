@@ -16,7 +16,7 @@ public interface Characters {
 
     /** เลื่อน level ของตัวละครขึ้น 1 และฟื้นฟูเลือดเต็ม
      *  requires: isAlive == true
-     *  effect: เพิ่มค่า level ขึ้น 1 , เพิ่มค่า maxHP +10 , attackPower +15 , defense +5
+     *  effects: เพิ่มค่า level ขึ้น 1 , เพิ่มค่า maxHP +10 , attackPower +15 , defense +5
      *          ฟื้นฟูค่า hp ให้เท่ากับ maxHP ใหม่ และแสดงข้อความผลทางหน้าจอ
      *          หากตัวละครตายแล้ว จะไม่เปลี่ยนแปลงค่าใดๆ และแสดงข้อความแจ้งเตือน
      */
@@ -24,7 +24,7 @@ public interface Characters {
 
     /** เลื่อน level ของตัวละครขึ้นตามจำนวนที่ต้องการ และฟื้นฟูเลือดเต็ม
      *  requires: isAlive == true , level > 0
-     *  effect: เพิ่มค่า level ขึ้นตามจำนวน , เพิ่มค่า maxHP +10 * level , attackPower +15 * level , defense +5 * level
+     *  effects: เพิ่มค่า level ขึ้นตามจำนวน , เพิ่มค่า maxHP +10 * level , attackPower +15 * level , defense +5 * level
      *          ฟื้นฟูค่า hp ให้เท่ากับ maxHP ใหม่ และแสดงข้อความผลทางหน้าจอ
      *          หากตัวละครตายแล้วหรือใส่ level <= 0 จะไม่เปลี่ยนแปลงค่าใดๆ และแสดงข้อความแจ้งเตือน
      *  @param _level ที่ต้องการเพิ่ม
@@ -38,7 +38,7 @@ public interface Characters {
 
     /** โจมตีปกติใส่เป้าหมาย
      *  requires: canAttack()
-     *  effect: ประมวลผลสถานะพิษของผู้โจมตีก่อน จากนั้นหากผู้โจมตียังมีชีวิตอยู่
+     *  effects: ประมวลผลสถานะพิษของผู้โจมตีก่อน จากนั้นหากผู้โจมตียังมีชีวิตอยู่
      *          จะสร้างความเสียหายเท่ากับ attackPower ให้แก่ target (สามารถถูก Block ได้)
      *          และแสดงข้อความผลการต่อสู้ทางหน้าจอ
      *  @param target เป้าหมายที่ต้องการโจมตี

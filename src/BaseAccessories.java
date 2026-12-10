@@ -5,7 +5,7 @@ public abstract class BaseAccessories implements Accessories {
     protected int multiplier;
     protected boolean equipped = false;
 
-    /** สร้างตัวละครพร้อมกำหนดชื่อ ทีม เลเวล และค่าเริ่มต้น
+    /** สร้างอุปกรณ์พร้อมกำหนดชื่อ ทีม เลเวล และค่าเริ่มต้น
      *  effects: สร้าง object อุปกรณ์ที่ยังไม่ถูกใส่ พร้อมกำหนดเลเวลขั้นต่ำและตัวคูณสำหรับความหายากแต่ละระดับ
      *  @param _name ชื่อของอุปกรณ์
      *  @param _rarity ความหายากของอุปกรณ์ ได้แก่ "Common" , "Rare" , "Legendary"

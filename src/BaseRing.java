@@ -3,7 +3,7 @@ public class BaseRing extends BaseAccessories implements Ring {
     private static final int baseHeal = 15;
 
     /** สร้างอุปกรณ์ แหวน พร้อมกำหนดชื่อและความหายาก
-     *  effect: สร้างอุปกรณ์กำหนดชื่อ ความหายาก และโบนัสพลังเวทย์และฟื้นฟูตามความหายาก
+     *  effects: สร้างอุปกรณ์กำหนดชื่อ ความหายาก และโบนัสพลังเวทย์และฟื้นฟูตามความหายาก
      *  @param name ชื่อของอุปกรณ์
      *  @param rarity ความหายากของอุปกรณ์ ได้แก่ "Common" , "Rare" , "Legendary"
      */

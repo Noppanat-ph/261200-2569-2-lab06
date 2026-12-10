@@ -3,7 +3,7 @@ public class BaseBoots extends BaseAccessories implements Boots {
     private static final int baseDef = 5;
 
     /** สร้างอุปกรณ์ รองเท้า พร้อมกำหนดชื่อและความหายาก
-     *  effect: สร้างอุปกรณ์กำหนดชื่อ ความหายาก และโบนัสพลังโจมตีและค่าพลังป้องกันตามความหายาก
+     *  effects: สร้างอุปกรณ์กำหนดชื่อ ความหายาก และโบนัสพลังโจมตีและค่าพลังป้องกันตามความหายาก
      *  @param name ชื่อของอุปกรณ์
      *  @param rarity ความหายากของอุปกรณ์ ได้แก่ "Common" , "Rare" , "Legendary"
      */
