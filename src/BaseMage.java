@@ -3,6 +3,12 @@ public class BaseMage extends BaseCharacter implements Mage {
     private static final int baseAtk = 20;
     private static final int baseDef = 10;
 
+    /** สร้างตัวละครอาชีพ mage
+     *  effect: สร้างตัวละครกำหนดชื่อ ทีม เลเวล และค่าพลังเริ่มต้นตามเลเวล
+     *  @param _name ชื่อของตัวละคร
+     *  @param _team ชื่อทีมที่ตัวละครอยู่
+     *  @param _level เลเวลของตัวละคร
+     */
     public BaseMage(String _name, String _team, int _level) {
         super(_name, _team, _level, baseHP, baseAtk, baseDef);
     }
@@ -22,6 +28,12 @@ public class BaseMage extends BaseCharacter implements Mage {
         damageTo(target, this.attackPower, false);
     }
 
+    /** ร่ายเวทย์พิษใส่เป้าหมาย
+     *  requires: ผู้โจมตีและเป้าหมายต้อง ผ่าน canAttack
+     *  effect: ดูสถานะพิษก่อนเริ่ม จากนั้นสร้างความเสียหายแก่เป้าหมาย แล้วถ้าไม่ติด block จะทำให้เป้าหมายติดพิษ
+     *          ความรุนแรงตามเลเวล และแสดงข้อความบนหน้าจอ
+     *  @param target เป้าหมายที่ต้องการ
+     */
     @Override
     public void spell(Characters target) {
         nextTurn();
@@ -40,6 +52,12 @@ public class BaseMage extends BaseCharacter implements Mage {
         }
     }
 
+    /** ฟื้นผูพลังชีวิตแก่เป้าหมาย
+     *  requires: ผู้โจมตีและเป้าหมายต้องยังมีชีวิต
+     *  effect: ดูสถานะพิษก่อนเริ่ม จากนั้นฟื้นฟูเลือดของเป้าหมาย ไม่เกินค่า max hp ความสามารถในการฟื้นฟูตามเลเวลของตัวละคร
+     *          และแสดงข้อความแจ้งเตือน
+     *  @param target เป้าหมายที่ต้องการ
+     */
     @Override
     public void heal(Characters target) {
         nextTurn();
@@ -55,6 +73,11 @@ public class BaseMage extends BaseCharacter implements Mage {
         IO.println(name + " Heal " + target.getName() + " +" + healAmount + " HP (HP: " + target.getHP() + ")");
     }
 
+    /** ลดค่าพลังป้องกันแก่เป้าหมาย
+     *  requires: ผู้โจมตีและเป้าหมายต้อง ผ่าน canAttack
+     *  effect: ดูสถานะพิษก่อนเริ่ม จากนั้นลดค่าพลังป้องกันของเป้าหมายลง ตามระดับความสามารถของตัวละคร และแสดงข้อความแจ้งเตือน
+     *  @param target เป้าหมายที่ต้องการ
+     */
     @Override
     public void decreaseDefense(Characters target) {
         nextTurn();

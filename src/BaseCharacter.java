@@ -12,6 +12,15 @@ public abstract class BaseCharacter implements Characters {
     protected Armor equippedArmor;
     protected double poisonDamage;
 
+    /** สร้างตัวละครพร้อมกำหนดชื่อ ทีม เลเวล และค่าเริ่มต้น
+     *  effects: สร้าง object ตัวละครที่มีพลังชีวิตเต็มขีดจำกัด ปรับค่าสถานะเริ่มต้นตามระดับเลเวล และยังไม่ใส่อุปกรณ์หรือติดสถานะใดๆ
+     *  @param _name        ชื่อของตัวละคร
+     *  @param _team        ชื่อทีมของตัวละคร
+     *  @param _level       ระดับเลเวลเริ่มต้น (ถ้าน้อยกว่า 1 จะถูกปรับเป็น 1)
+     *  @param _maxHP       พลังชีวิตสูงสุดตั้งต้นที่เลเวล 1
+     *  @param _attackPower พลังโจมตีตั้งต้นที่เลเวล 1
+     *  @param _defense     พลังป้องกันตั้งต้นที่เลเวล 1
+     */
     public BaseCharacter(String _name, String _team, int _level, double _maxHP, double _attackPower, double _defense) {
         this.name = _name;
         this.team = _team;
@@ -112,13 +121,12 @@ public abstract class BaseCharacter implements Characters {
         return this.hp > 0;
     }
 
-    /**
-     * เพิ่มหรือลดค่าสถานะพื้นฐานของตัวละครตามค่าโบนัสที่ระบุ
-     * effects: เปลี่ยนค่า hp (ในช่วง [0, maxHP]) , attackPower , defense
-     *          ถ้า atkBonus != 0 หรือ defBonus != 0 จะเปลี่ยนค่า maxHP ตาม hpBonus ด้วย
-     * @param hpBonus  HP ที่ต้องการเพิ่มหรือลด
-     * @param atkBonus attack ที่ต้องการเพิ่มหรือลด
-     * @param defBonus defense ที่ต้องการเพิ่มหรือลด
+    /** เพิ่มหรือลดค่าสถานะพื้นฐานของตัวละครตามค่าโบนัสที่ระบุ
+     *  effects: เปลี่ยนค่า hp (ในช่วง [0, maxHP]) , attackPower , defense
+     *           ถ้า atkBonus != 0 หรือ defBonus != 0 จะเปลี่ยนค่า maxHP ตาม hpBonus ด้วย
+     *  @param hpBonus  HP ที่ต้องการเพิ่มหรือลด
+     *  @param atkBonus attack ที่ต้องการเพิ่มหรือลด
+     *  @param defBonus defense ที่ต้องการเพิ่มหรือลด
      */
     @Override
     public void addStats(double hpBonus, double atkBonus, double defBonus) {
@@ -132,14 +140,13 @@ public abstract class BaseCharacter implements Characters {
         this.defense = Math.max(0, this.defense + defBonus);
     }
 
-    /**
-     * ใส่ Accessories ให้ตัวละครนี้
-     * requires: isAlive == true , item != null , item.canEquip(this) == true , item.isEquipped() == false
-     *           และช่องใส่ประเภทเดียวกับ item ของตัวละครต้องว่างอยู่
-     * effects: ติดตั้ง item ลงในช่องใส่ที่ตรงประเภท เพิ่มค่าสถานะโบนัสของ item ให้แก่ตัวละคร
-     *          กำหนดสถานะการสวมใส่ของ item เป็น true และแสดงข้อความผลทางหน้าจอ
-     *          ถ้าไม่ผ่านเงื่อนไข จะใส่ไม่ได้และแสดงข้อความบอก
-     * @param item ที่ต้องการใส่
+    /** ใส่ Accessories ให้ตัวละครนี้
+     *  requires: isAlive == true , item != null , item.canEquip(this) == true , item.isEquipped() == false
+     *            และช่องใส่ประเภทเดียวกับ item ของตัวละครต้องว่างอยู่
+     *  effects: ติดตั้ง item ลงในช่องใส่ที่ตรงประเภท เพิ่มค่าสถานะโบนัสของ item ให้แก่ตัวละคร
+     *           กำหนดสถานะการสวมใส่ของ item เป็น true และแสดงข้อความผลทางหน้าจอ
+     *           ถ้าไม่ผ่านเงื่อนไข จะใส่ไม่ได้และแสดงข้อความบอก
+     *  @param item ที่ต้องการใส่
      */
     @Override
     public void equip(Accessories item) {
@@ -185,12 +192,11 @@ public abstract class BaseCharacter implements Characters {
         IO.println(name + " ใส่ " + item.getName() + " ระดับความหายาก : " + item.rarity() + " สำเร็จ");
     }
 
-    /**
-     * ถอด Accessories ที่ตัวละครนี้กำลังใส่อยู่ออก
-     * requires: isAlive == true , item != null , item ต้องเป็นอุปกรณ์ที่ตัวละครนี้กำลังสวมใส่อยู่
-     * effects: นำ item ออกจากช่องใส่ของตัวละคร ลดค่าสถานะโบนัสของ item ออกจากตัวละคร
-     *          กำหนดสถานะการใส่ของ item เป็น false และแสดงข้อความแจ้งผลทางหน้าจอ
-     * @param item อุปกรณ์ที่ต้องการถอด
+    /** ถอด Accessories ที่ตัวละครนี้กำลังใส่อยู่ออก
+     *  requires: isAlive == true , item != null , item ต้องเป็นอุปกรณ์ที่ตัวละครนี้กำลังสวมใส่อยู่
+     *  effects: นำ item ออกจากช่องใส่ของตัวละคร ลดค่าสถานะโบนัสของ item ออกจากตัวละคร
+     *           กำหนดสถานะการใส่ของ item เป็น false และแสดงข้อความแจ้งผลทางหน้าจอ
+     *  @param item อุปกรณ์ที่ต้องการถอด
      */
     @Override
     public void unequip(Accessories item) {
@@ -215,6 +221,11 @@ public abstract class BaseCharacter implements Characters {
     }
 
 
+    /** ตรวจสอบว่าโจมตีได้มั้ย
+     *  effect: ถ้าไม่ผ่านเงื่อนไขใดจะแสดงข้อความแจ้งเตือน
+     *  @param target เป้าหมายที่เลือกไว้
+     *  @return true เมื่อ เป้าหมายและผู้โจมตียังมีชีวิตอยู่ , เป้าหมายไม่ใช่ผู้โจมตีเอง , และไม่อยู่ทีมเดียวกัน
+     */
     protected boolean canAttack(Characters target) {
         if (!this.isAlive()) {
             IO.println(name + " ตายแล้วไม่สามารถกระทำใด ๆ ได้");
@@ -235,7 +246,10 @@ public abstract class BaseCharacter implements Characters {
         return true;
     }
 
-
+    /** ได้รับ damage จากการโจมตีปกติ
+     *  effect: ถ้าตัวละครกดป้องกันมาอยู่จะมีโอกาส 50% ที่จะลบความเสียหายทั้งหมดและยกเลิกการป้องกัน จากนั้นส่งไปยังใส่ความเสียหาย
+     *  @param damage ค่าความเสียหายตั้งต้น
+     */
     protected void takeDamage(double damage) {
         if (isBlocking) {
             isBlocking = false;
@@ -249,7 +263,10 @@ public abstract class BaseCharacter implements Characters {
         applyDamage(damage);
     }
 
-
+    /** ได้รับดาเมจจาการโจมตีหนัก
+     *  effect: ถ้าเป้าหมายป้องกันอยู่ จะยกเลิกการป้องกันและแสดงข้อความแจ้งเตือน แล้วส่งไปใส่ความเสียหาย
+     *  @param damage ค่าความเสียหายตั้งต้น
+     */
     protected void takeUnblockableDamage(double damage) {
         if (isBlocking) {
             isBlocking = false;
@@ -258,6 +275,10 @@ public abstract class BaseCharacter implements Characters {
         applyDamage(damage);
     }
 
+    /** ใส่ค่าความเสียหาย
+     *  effect: หักลบความเสียหายกับค่า defense และลบเลือดลง แล้วแสดงข้อความแจ้งเตือน และหากลบกันแล้ว hp เหลือ 0 ก็ให้เป้าหมายตาย
+     *  @param damage ค่าความเสียหาย
+     */
     private void applyDamage(double damage) {
         double finalDmg = Math.max(0, damage - this.defense);
         this.hp = Math.max(0, this.hp - finalDmg);
@@ -268,17 +289,24 @@ public abstract class BaseCharacter implements Characters {
     }
 
 
+    /** ใส่สถานะติดพิษ
+     *  effect: ใส่ดาเมจพิษเข้าไปแล้วแสดงผลแจ้งเตือน
+     *  @param dmg ดาเมจของพิษที่จะได้รับ
+     */
     protected void applyPoison(double dmg) {
         this.poisonDamage = dmg;
         IO.println(name + " ติดสถานะพิษ (จะเสียเลือด " + dmg + " ในเทิร์นถัดไป)");
     }
 
 
+    /** เทิร์นต่อไป
+     *  effect: ถ้าเป้าหมายติดสถานะพิษอยู่ให้ ลดเลือดจากดาเมจพิษลง แล้วล้างสถานะพิษออก และถ้าลดแล้ว hp เป็น 0 ก็ให้ตายเลย
+     */
     protected void nextTurn() {
         if (this.poisonDamage > 0 && this.isAlive()) {
             this.hp = Math.max(0, this.hp - this.poisonDamage);
             IO.println(name + " เสียเลือดจากพิษ " + this.poisonDamage + " (HP : " + hp + "/" + maxHP + ")");
-            this.poisonDamage = 0; // ครบ 1 เทิร์น ล้างสถานะพิษออก
+            this.poisonDamage = 0;
 
             if (!isAlive()) {
                 IO.println(name + " ติดพิษตาย");
@@ -286,7 +314,13 @@ public abstract class BaseCharacter implements Characters {
         }
     }
 
-
+    /** ส่งค่าความเสียหายไปในแต่ละประเภทการโจมตี
+     *  requires: target ต้องไม่ใช่ null และเป็นตัวละครตามระบบ
+     *  effect: ทำให้ target ได้รับความเสียหายในแต่ละประเภท แล้วค่อยไปลด hp
+     *  @param target เป้าหมายที่ต้องการ
+     *  @param damage ค่าความเสียหาย
+     *  @param unblockable เป็นการโจมตีแบบป้องกันไม่ได้ไหม
+     */
     protected void damageTo(Characters target, double damage, boolean unblockable) {
         if (target instanceof BaseCharacter) {
             BaseCharacter enemy = (BaseCharacter) target;
@@ -295,9 +329,8 @@ public abstract class BaseCharacter implements Characters {
         }
     }
 
-    /**
-     * แสดงข้อมูลสถานะปัจจุบันและอุปกรณ์ที่สวมใส่อยู่ของตัวละครออกทางหน้าจอ
-     * effects: พิมพ์ชื่อ ทีม เลเวล HP พลังโจมตี พลังป้องกัน และชื่ออุปกรณ์ในแต่ละช่องออกทางหน้าจอ
+    /** แสดงข้อมูลสถานะปัจจุบันและอุปกรณ์ที่สวมใส่อยู่ของตัวละครออกทางหน้าจอ
+     *  effects: พิมพ์ชื่อ ทีม เลเวล HP พลังโจมตี พลังป้องกัน และชื่ออุปกรณ์ในแต่ละช่องออกทางหน้าจอ
      */
     @Override
     public void showStatus() {
